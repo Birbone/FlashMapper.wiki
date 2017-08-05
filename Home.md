@@ -1,7 +1,7 @@
 ## Introduction
 
 **FlashMapper** is a .net-library that provides you with declarative way to convert one or more objects into another. 
-FlashMapper has very simple and intuitive configuration syntax. There is also an extension library that allows you to create simple mapper services which follows IoC pattern.
+FlashMapper has very simple and intuitive configuration syntax. There is also an extension library that allows you to create simple standalone mapper services which follows IoC pattern.
 
 ## Usage
 Let's assume you have two classes. First is your database model:
