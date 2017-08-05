@@ -37,13 +37,26 @@ public class PersonAPI
 
 Now to get an object of type PersonAPI from Person object using FlashMapper, first you need to configure mapping somewhere in the initialization code:
 
-```c#
+```csharp
 public class FlashMapperInitializer: IInitializer
 {
     private readonly IMappingConfiguration mappingConfiguration;
-    public FlashMapperInitializer(IMappingConfiguration mappingConfiguration) //mappingConfiguration is your singleton object that holds all configurations
+    public FlashMapperInitializer(IMappingConfiguration mappingConfiguration)
     {
         this.mappingConfiguration = mappingConfiguration;
     }
+    
+    public void Init()
+    {
+        mappingConfiguration.CreateMapping<Person, PersonAPI>(
+            p => new PersonAPI
+            {
+                Name = p.FirstName + " " + p.LastName,
+                PersonId = p.Id
+            });
+    }
 }
 ```
+In this code `mappingConfiguration` is a singleton object that contains all configurations.
+
+At first glance this code may seem like a simple imperative code you could write without any libraries. But actually first parameter of the `CreateMapping` method is a .net `LambdaExpression`. FlashMapper completes this expression by 
