@@ -4,7 +4,7 @@
 FlashMapper has very simple and intuitive configuration syntax. There is also an extension library that allows you to create simple mapper services which follows IoC pattern.
 
 ## Usage
-Let's assume you have to classes. First is your database model:
+Let's assume you have two classes. First is your database model:
 
 ```csharp
 public class Person
