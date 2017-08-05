@@ -75,7 +75,9 @@ public PersonAPI GetPerson(int personId)
 In this code `mappingConfiguration` is the same singleton object that you used for configuration earlier.
 
 Here is the benefits of this approach:
+
 First is the obvious one. You dont need to manually map every property from source and destination classes.
+
 The second is an additional consistency check. Imagine you add some property in destination class. If FlashMapper finds the same property in source class, it will just automatically map this to properties, otherwise it throws an exception during initialization.
 
 ## What else you can do with FlashMapper?
