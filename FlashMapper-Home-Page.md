@@ -130,3 +130,36 @@ public void InitMappings()
     var destination = mappingConfiguration.Convert(source1, source2, source3).To<Destination>();
 //...
 ```
+3. Create standalone builders and then use them:
+```csharp
+public interface IPersonDTOBuilder: IBuilder<Person, PersonDTO>
+{
+}
+
+public class PersonDTOBuilder: FlashMapperBuilder<Person, PersonDTO, PersonDTOBuilder>, IPersonDTOBuilder
+{
+    private readonly IAgeCalculator ageCalculator;
+
+    public PersonDTOBuilder(IMappingConfiguration mappingConfiguration, IAgeCalculator ageCalculator) : base(mappingConfiguration)
+    {
+        this.ageCalculator = ageCalculator;
+    }
+    
+    protected override void ConfigureMapping(IFlashMapperBuilderConfigurator<Person, PersonDTO> configurator)
+    {
+        configurator.CreateMapping(p => new PersonDTO
+        {
+            Age = ageCalculator.GetPersonAge(p.BirthDate)
+        })
+    }
+}
+
+//...
+public PersonDTO GetPerson(int personId)
+{
+    var person = personRepository.Find(personId);
+    var personDTO = personDTOBuilder.Build(person);
+    return personDTO;
+}
+//...
+```
