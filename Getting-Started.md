@@ -6,6 +6,6 @@
 
 You can install them from nuget:
 
-Install-Package FlashMapper
-Install-Package FlashMapper.MultiSource
-Install-Package FlashMapper.DependancyInjection
+* Install-Package FlashMapper
+* Install-Package FlashMapper.MultiSource
+* Install-Package FlashMapper.DependancyInjection
