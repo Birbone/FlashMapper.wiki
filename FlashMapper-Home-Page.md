@@ -1,7 +1,7 @@
 ## FlashMapper Home Page
 
-**FlashMapper** is a .net-library that provides you declarative way to convert one or more objects into another. 
-FlashMapper has very simple and intuitive configuration syntax. There is also an extension library that allows you to create simple mapper services that follows IoC pattern.
+**FlashMapper** is a .net-library that provides you with declarative way to convert one or more objects into another. 
+FlashMapper has very simple and intuitive configuration syntax. There is also an extension library that allows you to create simple mapper services which follows IoC pattern.
 
 Let's say you have to classes. First is your database model:
 
@@ -19,7 +19,7 @@ public class Person
 }
 ```
 
-Second is the model of your API response:
+The second is the model of your API response:
 
 ```csharp
 public class PersonAPI
@@ -57,9 +57,9 @@ public class FlashMapperInitializer: IInitializer
     }
 }
 ```
-Where `mappingConfiguration` is a singleton object that contains all configurations.
+Where `mappingConfiguration` is a singleton object that contains all mapping configurations.
 
-At first glance this code may seem like a simple imperative code you could write without any libraries. But in fact first parameter of the `CreateMapping` method is a .net's `LambdaExpression`. FlashMapper completes this expression by mapping properties `PhoneNumber` and `Email`.
+At first glance this code may seem like a simple imperative code you could write without any libraries. But in fact first parameter of the `CreateMapping` method is a .net's `LambdaExpression`. FlashMapper completes this expression by mapping properties `PhoneNumber` and `Email` automatically.
 
 Now you can use this configuration to convert objects.
 
@@ -71,5 +71,62 @@ public PersonAPI GetPerson(int personId)
     return apiModel;
 }
 ```
-Here mappingConfiguration is the same singleton object that you had used for configuration earlier.
+In this code `mappingConfiguration` is the same singleton object that you used for configuration earlier.
 
+Here is the benefits of this approach:
+First is the obvious one. You dont need to manually map every property from source and destination classes.
+The second is an additional consistency check. Imagine you add some property in destination class. If FlashMapper finds the same property in source class, it will just automatically map this to properties, otherwise it throws an exception during initialization.
+
+## What else you can do with FlashMapper?
+
+1. Not only convert objects but also transfer data from one object to other existing object:
+```csharp
+...
+public void InitMappings()
+{
+    mappingConfiguration.CreateMapping<PersonViewModel, Person>(
+        vm => new Person
+        {
+            Id = MappingOptions.Ignore(),
+            Timestamp = MappingOptions.Ignore<byte[]>()
+        })
+}
+...
+
+...
+public ActionResult Edit(PersonViewModel model)
+{
+    var existingPerson = personsRepository.Find(model.Id);
+    if (existingPerson == null)
+    {
+        var newPerson = mappingConfiguration.Convert(model).To<Person>();
+        personsRepository.Add(newPerson);
+    }
+    else
+    {
+        mappingConfiguration.MapData(model, existingPerson);
+        personsRepository.Update(existingPerson);
+    }
+}
+...
+```
+
+2. Convert from multiple sources:
+
+```csharp
+...
+public void InitMappings()
+{
+    mappingConfiguration.CreateMapping<Source1, Source2, Source3, Destination>(
+        (s1, s2, s3) => new Destination
+        {
+            Data1 = s1.Data1.ToString(),
+            Data4 = s3.Data4_1 + s3.Data4_2
+        })
+}
+...
+
+...
+    var destination = mappingConfiguration.Convert(source1, source2, source3).To<Destination>();
+...
+```
