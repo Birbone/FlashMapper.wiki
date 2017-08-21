@@ -60,7 +60,7 @@ public class FlashMapperInitializer: IInitializer
 ```
 Where `mappingConfiguration` is a singleton object that contains all mapping configurations.
 
-At first glance this code may seem like a simple imperative code you could write without any libraries. But in fact first parameter of the `CreateMapping` method is a .net's `LambdaExpression`. FlashMapper completes this expression by mapping properties `PhoneNumber` and `Email` automatically.
+At first glance this code may seem like a simple imperative code you could write without any libraries. But in fact the first parameter of the `CreateMapping` method is a `LambdaExpression`. FlashMapper completes this expression by mapping properties `PhoneNumber` and `Email` automatically.
 
 Now you can use this configuration to convert objects.
 
@@ -76,9 +76,9 @@ In this code `mappingConfiguration` is the same singleton object that you used f
 
 Here is the benefits of this approach:
 
-First is the obvious one. You dont need to manually map every property from source and destination classes.
+First is the obvious one. You dont need to manually map every property from source and destination class.
 
-The second is an additional consistency check. Imagine you add some property in destination class. If FlashMapper finds the same property in source class, it will just automatically map this to properties, otherwise it throws an exception during initialization.
+The second is an additional consistency check. Imagine you add some property in destination class. If FlashMapper finds the same property in source class, it will just automatically map these two properties, otherwise it throws an exception during application initialization.
 
 ## What else you can do with FlashMapper?
 
