@@ -5,9 +5,7 @@ Check [[this|3.-Configuration-to-use-standalone-builders]] page to see how to co
 Lets say you have a form on which your consumer types his full name in a single input, you get the value of this input in `PersonVM` class, and then want to get your database `Person` object which have name parts separatly.
 
 ```c#
-public interface IPersonBuilder: IBuilder<PersonVM, Person>
-{
-}
+public interface IPersonBuilder: IBuilder<PersonVM, Person> { }
 
 public class PersonBuilder: FlashMapperBuilder<PersonInput, Person, PersonBuilder>, IPersonBuilder
 {
