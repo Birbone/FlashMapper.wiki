@@ -78,3 +78,13 @@ public class OrderAPIBuilder: FlashMapperBuilder<Order, OrderAPI, OrderAPIBuilde
     }
 }
 ```
+
+## Multiple sources
+
+Standalone builders support up to 14 sources.
+
+```c#
+public interface IMyBuilder: IBuilder<Source1, Source2, Source3, Destination> { }
+
+public class MyBuilder: FlashMapperBuilder<Source1, Source2, Source3, Destination, MyBuilder> { /*...*/ }
+```
