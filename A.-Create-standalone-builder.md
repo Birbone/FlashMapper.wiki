@@ -49,7 +49,7 @@ Configurator also has `ResolveExtraParameter` method which lets you resolve some
 ```c#
 public interface IOrderAPIBuilder: IBuilder<Order, OrderAPI> { }
 
-public class OrderAPIBuilder: FlashMapperBuilder<Order, OrderAPI, OrderAPIBuilder>
+public class OrderAPIBuilder: FlashMapperBuilder<Order, OrderAPI, OrderAPIBuilder>, IOrderAPIBuilder
 {
     private readonly IRepository<Person> personsRepository;
     private readonly IRepository<Address> addressesRepository;
@@ -86,5 +86,5 @@ Standalone builders support up to 14 sources.
 ```c#
 public interface IMyBuilder: IBuilder<Source1, Source2, Source3, Destination> { }
 
-public class MyBuilder: FlashMapperBuilder<Source1, Source2, Source3, Destination, MyBuilder> { /*...*/ }
+public class MyBuilder: FlashMapperBuilder<Source1, Source2, Source3, Destination, MyBuilder>, IMyBuilder { /*...*/ }
 ```
