@@ -57,7 +57,10 @@ public class OrderAPIBuilder: FlashMapperBuilder<Order, OrderAPI, OrderAPIBuilde
     private readonly IRepository<Address> addressesRepository;
     private readonly IFullAddressBuilder fullAddressBuilder;
 
-    public OrderAPIBuilder(IMappingConfiguration mappingConfiguration, IRepository<Person> personsRepository, IRepository<Address> addressesRepository, IFullAddressBuilder fullAddressBuilder): base(mappingConfiguration)
+    public OrderAPIBuilder(IMappingConfiguration mappingConfiguration, 
+        IRepository<Person> personsRepository,
+        IRepository<Address> addressesRepository,
+        IFullAddressBuilder fullAddressBuilder): base(mappingConfiguration)
     {
         this.personsRepository = personsRepository;
         this.addressesRepository = addressesRepository;
