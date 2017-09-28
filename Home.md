@@ -23,7 +23,7 @@ public class Person
 The second is the model of your API response:
 
 ```csharp
-public class PersonAPI
+public class PersonAPIModel
 {
     [JsonProperty("personId")]
     public int PersonId { get; set; }
@@ -36,7 +36,7 @@ public class PersonAPI
 }
 ```
 
-To get an object of type `PersonAPI` from `Person` object using FlashMapper, first you need to configure mapping somewhere in the initialization code:
+To get an object of type `PersonAPIModel` from `Person` object using FlashMapper, first you need to configure mapping somewhere in the initialization code:
 
 ```csharp
 public class FlashMapperInitializer: IInitializer
@@ -49,8 +49,8 @@ public class FlashMapperInitializer: IInitializer
     
     public void Init()
     {
-        mappingConfiguration.CreateMapping<Person, PersonAPI>(
-            p => new PersonAPI
+        mappingConfiguration.CreateMapping<Person, PersonAPIModel>(
+            p => new PersonAPIModel
             {
                 Name = p.FirstName + " " + p.LastName,
                 PersonId = p.Id
@@ -65,10 +65,10 @@ At first glance this code may seem like a simple imperative code you could write
 Now you can use this configuration to convert objects.
 
 ```csharp
-public PersonAPI GetPerson(int personId)
+public PersonAPIModel GetPerson(int personId)
 {
     var person = personsRepository.Find(personId);
-    var apiModel = mappingConfiguration.Convert(person).To<PersonAPI>();
+    var apiModel = mappingConfiguration.Convert(person).To<PersonAPIModel>();
     return apiModel;
 }
 ```
