@@ -2,7 +2,7 @@ You can create standalone builders which will follow IoC-pattern. That will allo
 
 Check [[this|3.-Configuration-to-use-standalone-builders]] page to see how to configure you app to use standalone builders.
 
-Lets say you have a form on which your consumer types his full name in a single input, you get the value of this input in `PersonVM` class, and then want to get your database `Person` object which have name parts separatly.
+Lets say you have a webform on which your consumer types his full name in a single input, you get the value of this input in `PersonVM` class, and then want to get your database `Person` object which have name parts separatly.
 
 ```c#
 public interface IPersonBuilder: IBuilder<PersonVM, Person> { }
